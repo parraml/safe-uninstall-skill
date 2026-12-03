@@ -12,6 +12,8 @@ Read uninstall metadata without running it. Inspect the 64-bit and 32-bit regist
 
 When useful, inspect Start menu shortcuts, scheduled task metadata, services, and file locations without changing them. Check package ownership, digital signatures and vendor documentation when available. Inventory may be incomplete due to permissions, per-user installations, portable apps, or offline profiles; state limitations. Never search file contents or other users' profiles without permission.
 
+Identify the installation mechanism where evidence supports it: Windows Installer, Microsoft Store, WinGet, Scoop, Chocolatey, a language package manager, a vendor installer, or a portable application. Query relevant managers only when available and within the approved investigation; skip a query that may refresh sources, write state or transmit inventory unless a verified local-only, read-only form is available. Do not install managers or assume that a listing proves how an app was installed. An absent registration does not prove a portable or previously removed app has no files. Where relevant, inspect associated startup entries, services, tasks, shortcuts, firewall-rule metadata and PATH entries as leads only. Never change security exclusions or firewall rules as part of inventory.
+
 For multiple applications, keep a separate record of identity, dependencies, approved operation, data to retain and backup status for each. Process one application at a time through backup, uninstall and verification; do not overlap uninstallers or concurrent copies of the same data. Before a potentially long backup, estimate its scope, size, available destination space and expected duration; explain the cost and provide progress without polling or launching duplicate jobs. A pending backup is not a successful backup.
 
 ## Uninstall
@@ -29,6 +31,8 @@ When an uninstaller returns an error but an executable or registration disappear
 Only examine relevant locations supported by evidence, such as the identified install directory, current user's `%APPDATA%` and `%LOCALAPPDATA%`, `%PROGRAMDATA%`, and relevant uninstall registry entries. Check exact ownership and whether another version or product shares the item. Inspect link/reparse-point metadata before traversing: never follow a link outside the approved boundary. Do not classify by name similarity alone.
 
 Separate application binaries, caches, configuration, user-created data, licenses, cloud-synced data, shared dependencies, services, tasks and registry entries. Present each candidate's full path or registry key, evidence, size where available, ownership confidence, effect, backup location and rollback. Mark inaccessible or uncertain items as retained. Do not delete parent directories, shared runtimes, Windows Installer caches, OS components or broad registry trees merely because they appear related.
+
+Organize findings into: items handled by the uninstaller, evidenced residual candidates, items retained by default, and items requiring the user's decision. Classify caches separately from personal data but do not assume caches are disposable or approve their deletion by category. Retain shared and system-managed items outside residual cleanup, including shared runtimes such as Visual C++ Redistributables, .NET and WebView2, drivers and system components. Never quarantine or delete Windows Installer caches as an uninstall cleanup shortcut.
 
 ## Backup, approval and cleanup
 
